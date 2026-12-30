@@ -1,6 +1,7 @@
 package com.haveneryck.meu_projeto_springboot.runner;
 
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestTemplate;
 
@@ -10,6 +11,7 @@ import java.util.Arrays;
 import java.util.List;
 
 @Component
+@Profile("!test") // Não executa durante os testes automáticos
 public class StartupRestClientRunner implements CommandLineRunner {
 
     @Override
