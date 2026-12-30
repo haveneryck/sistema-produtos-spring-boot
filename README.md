@@ -69,6 +69,38 @@ A API estará disponível em: `http://localhost:8080`
 | POST | `/produtos` | Cadastra novo produto |
 | PUT | `/produtos/{id}` | Atualiza produto existente |
 | DELETE | `/produtos/{id}` | Remove produto |
+| POST | `/produtos/salvarLista` | Cadastra vários produtos de uma vez |
+
+### 🔎 Buscas e consultas
+
+Todas são `GET` e começam com `/produtos`. Exemplo: `/produtos/buscarPorNomeContendo?valor=note`
+
+| Por | Endpoints | Parâmetros |
+|-----|-----------|------------|
+| Nome | `/buscarPorNome`, `/buscarPorNomeContendo`, `/buscarPorNomeComecandoCom`, `/buscarPorNomeTerminandoCom` | `valor` |
+| Preço | `/buscarPorPreco`, `/buscarPorPrecoMaiorQue`, `/buscarPorPrecoMenorQue` | `valor` |
+| Quantidade | `/buscarPorQuantidade`, `/buscarPorQuantidadeMaiorQue`, `/buscarPorQuantidadeMenorQue` | `valor` |
+| Status | `/buscarPorStatus`, `/buscarPorStatusPadrao` | `valor` (opcional) |
+| Status vazio | `/buscarPorStatusNulos` | - |
+| Nome e status | `/buscarPorNomeEStatus` | `nome`, `status` |
+| Preço e status | `/buscarPorPrecoEStatus` | `preco`, `status` |
+| Totais | `/buscarTotalPreco` (soma dos preços), `/contarTotalDeProdutos` | - |
+
+---
+
+## 🖥️ Tela Web
+
+Com o projeto rodando, acesse `http://localhost:8080/crud-produtos.html` para listar, cadastrar, consultar por ID, atualizar e excluir produtos pelo navegador. Feita em HTML e JavaScript, consumindo a própria API.
+
+---
+
+## 🧪 Teste Automático
+
+```bash
+./mvnw test
+```
+
+Verifica se a aplicação inicia corretamente.
 
 ---
 
